@@ -3,6 +3,7 @@ const WORDS = ["apple", "banana", "orange", "elephant", "computer", "mountain", 
 
 const els = {
   prompt: document.getElementById("prompt"),
+  speak: document.getElementById("speak"),
   answer: document.getElementById("answer"),
   check: document.getElementById("check"),
   next: document.getElementById("next"),
@@ -14,6 +15,20 @@ const els = {
 let current = "";
 let score = 0;
 let streak = 0;
+
+function speakWord() {
+  if (!current || !("speechSynthesis" in window)) {
+    els.result.textContent = "🔇 Speech is not supported in this browser.";
+    els.result.className = "wrong";
+    return;
+  }
+
+  window.speechSynthesis.cancel();
+  const utterance = new SpeechSynthesisUtterance(current);
+  utterance.lang = "en-US";
+  utterance.rate = 0.85;
+  window.speechSynthesis.speak(utterance);
+}
 
 function newWord() {
   current = WORDS[Math.floor(Math.random() * WORDS.length)];
@@ -42,6 +57,7 @@ function check() {
 }
 
 els.next.addEventListener("click", newWord);
+els.speak.addEventListener("click", speakWord);
 els.check.addEventListener("click", check);
 els.answer.addEventListener("keydown", (e) => {
   if (e.key === "Enter") check();

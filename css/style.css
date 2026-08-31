@@ -30,6 +30,12 @@ h1 { font-size: 2rem; margin-bottom: 4px; }
 
 #prompt { font-size: 1.1rem; min-height: 1.4em; }
 
+#speak {
+  background: #0f766e;
+  margin: 4px 0 8px;
+}
+#speak:hover { background: #0d5f59; }
+
 input {
   width: 100%;
   padding: 12px;

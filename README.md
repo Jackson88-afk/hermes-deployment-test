@@ -2,6 +2,8 @@
 
 A tiny spelling-practice webapp — built as a starter / practice project.
 
+Click **🔊 Play pronunciation** to hear the current word using the browser's built-in English speech synthesis.
+
 ## Run it
 No build step, no dependencies. Just open `index.html` in a browser:
 
