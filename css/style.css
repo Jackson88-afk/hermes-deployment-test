@@ -1,0 +1,60 @@
+/* SpellingBeast — basic styles */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: #f4f6fb;
+  color: #1f2937;
+  display: flex;
+  justify-content: center;
+  padding: 40px 16px;
+}
+
+.app {
+  width: 100%;
+  max-width: 460px;
+  text-align: center;
+}
+
+h1 { font-size: 2rem; margin-bottom: 4px; }
+.tagline { color: #6b7280; margin-top: 0; }
+
+.card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 24px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.06);
+  margin: 20px 0;
+}
+
+#prompt { font-size: 1.1rem; min-height: 1.4em; }
+
+input {
+  width: 100%;
+  padding: 12px;
+  font-size: 1rem;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  margin: 12px 0;
+}
+
+.actions { display: flex; gap: 10px; justify-content: center; }
+
+button {
+  padding: 10px 18px;
+  font-size: 1rem;
+  border: none;
+  border-radius: 8px;
+  background: #4f46e5;
+  color: #fff;
+  cursor: pointer;
+}
+button:hover { background: #4338ca; }
+
+#result { min-height: 1.4em; font-weight: 600; margin-top: 12px; }
+#result.correct { color: #16a34a; }
+#result.wrong { color: #dc2626; }
+
+.stats { color: #6b7280; font-size: 0.95rem; }
+.stats strong { color: #1f2937; }
