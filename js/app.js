@@ -17,17 +17,34 @@ let score = 0;
 let streak = 0;
 
 function speakWord() {
-  if (!current || !("speechSynthesis" in window)) {
+  if (!current || !("speechSynthesis" in window) || typeof SpeechSynthesisUtterance === "undefined") {
     els.result.textContent = "🔇 Speech is not supported in this browser.";
     els.result.className = "wrong";
     return;
   }
 
-  window.speechSynthesis.cancel();
+  const synth = window.speechSynthesis;
+  synth.cancel();
+  synth.resume();
+
   const utterance = new SpeechSynthesisUtterance(current);
   utterance.lang = "en-US";
   utterance.rate = 0.85;
-  window.speechSynthesis.speak(utterance);
+  utterance.onstart = () => {
+    els.result.textContent = "🔊 Playing pronunciation...";
+    els.result.className = "correct";
+  };
+  utterance.onend = () => {
+    els.result.textContent = "✅ Pronunciation played.";
+  };
+  utterance.onerror = () => {
+    els.result.textContent = "🔇 Could not play audio. Check your device volume and browser permissions.";
+    els.result.className = "wrong";
+  };
+
+  // Calling getVoices() helps browsers initialize their speech engine.
+  synth.getVoices();
+  synth.speak(utterance);
 }
 
 function newWord() {
