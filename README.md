@@ -1,36 +1,12 @@
-# SpellingBeast 🐻
+# SpellingBeast v2.3
 
-A tiny spelling-practice webapp — built as a starter / practice project.
+SpellingBeast is a bilingual spelling-practice app for children. The browser app lives in `code/`; the Node.js API server, Neon persistence, migrations, and Render configuration are at the repository root.
 
-Click **🔊 Play pronunciation** to hear the current word using the browser's built-in English speech synthesis.
+- Setup and environment requirements: [`code/README.md`](code/README.md)
+- Product specification: [`docs/spec_spelling_v2.3.md`](docs/spec_spelling_v2.3.md)
+- Run unit tests: `npm ci --include=dev && npm test`
+- Render deployment contract: [`render.yaml`](render.yaml)
 
-## Run it
-No build step, no dependencies. Just open `index.html` in a browser:
+The legacy GitHub Pages root redirects to `code/?local=1` for browser-local practice; the Node/Render service serves the app at `/` with the configured API.
 
-```
-open index.html
-```
-
-Or serve it locally:
-
-```
-python3 -m http.server 8000
-# then visit http://localhost:8000
-```
-
-## Structure
-```
-SpellingBeast/
-├── index.html      # markup
-├── css/
-│   └── style.css   # styles
-├── js/
-│   └── app.js      # game logic
-└── README.md
-```
-
-## To-do (ideas for practice)
-- [ ] Add a word list file (JSON) instead of a hardcoded array
-- [ ] Track high score in localStorage
-- [ ] Add audio pronunciation
-- [ ] Add difficulty levels
+**Deployment note:** the Render build command runs `npm run migrate` against the configured Neon database. Verify the service's environment points to the intended database before deploying. No remote migration is run by this PR.

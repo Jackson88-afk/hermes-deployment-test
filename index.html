@@ -1,33 +1,13 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SpellingBeast</title>
-  <link rel="stylesheet" href="css/style.css" />
-</head>
-<body>
-  <main class="app">
-    <h1>🐻 SpellingBeast</h1>
-    <p class="tagline">A tiny spelling practice webapp.</p>
-
-    <section class="card">
-      <p id="prompt">Press "New Word" to start.</p>
-      <button id="speak" type="button" aria-label="Play the word pronunciation">🔊 Play pronunciation</button>
-      <input id="answer" type="text" placeholder="Type the spelling here..." autocomplete="off" />
-      <div class="actions">
-        <button id="check">Check</button>
-        <button id="next">New Word</button>
-      </div>
-      <p id="result"></p>
-    </section>
-
-    <section class="stats">
-      <span>Score: <strong id="score">0</strong></span>
-      <span> Streak: <strong id="streak">0</strong></span>
-    </section>
-  </main>
-
-  <script src="js/app.js"></script>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="refresh" content="0; url=./code/?local=1" />
+    <title>SpellingBeast v2.3</title>
+    <script>location.replace(new URL('./code/?local=1', location.href).href);</script>
+  </head>
+  <body>
+    <p>Opening SpellingBeast… <a href="./code/?local=1">Continue</a></p>
+  </body>
 </html>
